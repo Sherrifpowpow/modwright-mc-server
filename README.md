@@ -1,21 +1,35 @@
 # Modwright MC
 
-Tiny Windows Forms helper for setting up and starting a vanilla Minecraft Java Edition server.
+A small Windows app for setting up and managing a vanilla Minecraft Java Edition server. Choose a folder, set a few options, and let Modwright MC prepare and start the server.
 
-## Run
+## Features
 
-Open `outputs/ModwrightMC.exe` on Windows. Choose a server folder, adjust the quick settings, and accept the Minecraft EULA before pressing **Setup and Start**.
+- Downloads Mojang's latest official vanilla server when there is no server JAR in the selected folder.
+- Adds a portable Eclipse Temurin Java runtime when a compatible Java version is unavailable.
+- Configures server name, game mode, difficulty, max players, view distance, simulation distance, PvP, whitelist, and RAM.
+- Shows and copies the local LAN connection address.
+- Includes Start and graceful Stop controls, live server output, and server command input.
+- Optionally requests administrator permission to add a private/domain Windows Firewall rule for TCP port 25565.
 
-The app uses `server.jar` or a single `minecraft_server*.jar` already in the folder. If neither is present, it downloads the latest official vanilla server jar from Mojang's version manifest and checks the Java version required by that release. If a compatible Java runtime is missing, it downloads a portable Eclipse Temurin JRE into the server folder, so it does not need to install Java system-wide.
+For players joining from outside the local network, router port forwarding may also be required. Modwright MC does not change router settings. It supports Minecraft Java Edition servers.
 
-Quick settings write the server name/MOTD, game mode, difficulty, player cap, view distance, simulation distance, PvP, and whitelist values into `server.properties`. The RAM setting controls the Java heap size. On the **Server** tab, use Start and Stop to manage the server, view its log, and send commands such as `whitelist add PlayerName`. Stop uses Minecraft's normal save-and-shutdown command. Connection info shows the local LAN address and can copy it to the clipboard.
+## Download and run
 
-The optional firewall checkbox asks Windows for administrator permission, then adds an inbound TCP 25565 rule for Domain and Private network profiles. Declining the Windows prompt does not stop server setup. Router port forwarding is not changed. This is for Java Edition servers.
+Download `ModwrightMC.exe` from the [Releases](https://github.com/Sherrifpowpow/modwright-mc-server/releases) page and open it on Windows. Choose a server folder and accept the Minecraft EULA in the app before pressing **Setup and Start**.
 
-## Build
+## Build from source
 
-The checked-in C# source targets the Windows .NET Framework and uses only framework assemblies. From a Windows PowerShell prompt with the .NET Framework compiler installed:
+Requires the Windows .NET Framework C# compiler. In PowerShell, from this repository folder:
 
 ```powershell
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /out:outputs\ModwrightMC.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll work\BlockStart\Program.cs
+$cscPath = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+if (-not (Test-Path $cscPath)) { $cscPath = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" }
+& $cscPath /nologo /target:winexe /out:ModwrightMC.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll Program.cs
 ```
+
+## Third-party services
+
+- Server files are downloaded from Mojang's official version manifest.
+- Portable Java runtimes are downloaded from the Eclipse Adoptium API.
+
+Modwright MC is an independent community utility and is not affiliated with or endorsed by Mojang or Microsoft.
