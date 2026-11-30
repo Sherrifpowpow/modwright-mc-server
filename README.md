@@ -1,31 +1,36 @@
 # Modwright MC
 
-A small Windows app for setting up and managing a vanilla Minecraft Java Edition server. Choose a folder, set a few options, and let Modwright MC prepare and start the server.
+## Bring your Minecraft server pack. Bring your friends.
 
-## Features
+Modwright MC makes hosting a Minecraft Java server on Windows simple. Choose a server folder, adjust the settings that matter, and let the app handle Java, setup, and server controls. Check your connection info, press **Start**, and get your group playing.
 
-- Downloads Mojang's latest official vanilla server when there is no server JAR in the selected folder.
+![Modwright MC setup and quick settings](setup.png)
+
+![Modwright MC server controls and connection info](server-controls.png)
+
+## What it does
+
+- Prepares an empty folder with Mojang's latest official vanilla server.
+- Uses an existing top-level server.jar, or exactly one minecraft_server*.jar in the selected folder.
 - Adds a portable Eclipse Temurin Java runtime when a compatible Java version is unavailable.
-- Configures server name, game mode, difficulty, max players, view distance, simulation distance, PvP, whitelist, and RAM.
-- Shows and copies the local LAN connection address.
-- Includes Start and graceful Stop controls, live server output, and server command input.
-- Optionally requests administrator permission to add a private/domain Windows Firewall rule for TCP port 25565.
+- Lets you adjust server name, game mode, difficulty, max players, view distance, simulation distance, PvP, whitelist, and RAM.
+- Shows and copies your local LAN connection address.
+- Provides Start and graceful Stop controls, live server output, and server command input.
+- Can request administrator permission to add a private/domain Windows Firewall rule for TCP port 25565.
 
-For players joining from outside the local network, router port forwarding may also be required. Modwright MC does not change router settings. It supports Minecraft Java Edition servers.
+### Server pack compatibility
+
+For an existing pack, select the folder containing a supported standalone server JAR. This version does not import ZIP files or run mod-loader pack launch scripts, so it is not compatible with every Forge, Fabric, or other server pack yet. If the selected folder has no supported JAR, the app prepares a vanilla server there.
+
+For friends joining from outside your local network, router port forwarding may also be required. Modwright MC does not change router settings. It supports Minecraft Java Edition servers.
 
 ## Download and run
 
-Download `ModwrightMC.exe` from the [Releases](https://github.com/Sherrifpowpow/modwright-mc-server/releases) page and open it on Windows. Choose a server folder and accept the Minecraft EULA in the app before pressing **Setup and Start**.
+Download ModwrightMC.exe from the [Releases](https://github.com/Sherrifpowpow/modwright-mc-server/releases) page and open it on Windows. Choose a server folder, accept the Minecraft EULA in the app, then press **Setup and Start**.
 
 ## Build from source
 
-Requires the Windows .NET Framework C# compiler. In PowerShell, from this repository folder:
-
-```powershell
-$cscPath = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-if (-not (Test-Path $cscPath)) { $cscPath = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe" }
-& $cscPath /nologo /target:winexe /out:ModwrightMC.exe /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll Program.cs
-```
+The source is C# for Windows Forms and requires the Windows .NET Framework C# compiler. The repository includes Program.cs.
 
 ## Third-party services
 
